@@ -63,7 +63,7 @@ export default function AdminUsersPanel({ stats, initial }: { stats: AdminStats;
         {filterCards.map((f) => {
           const active = filter === f.key;
           return (
-            <button key={f.key} onClick={() => selectFilter(f.key)}
+            <button key={f.key} aria-pressed={active} onClick={() => selectFilter(f.key)}
               className={`text-left bg-white rounded-xl border p-4 transition-all ${active ? "border-purple-400 ring-2 ring-purple-100" : "border-gray-100 hover:border-gray-200 hover:-translate-y-0.5"}`}>
               <div className="flex items-center justify-between mb-2">
                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${tones[f.tone]}`}><i className={`fas ${f.icon} text-sm`}></i></div>

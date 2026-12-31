@@ -1,3 +1,4 @@
+import Logo from "@/app/components/ui/Logo";
 import AuthHero from "@/app/components/auth/AuthHero";
 import LoginForm from "./LoginForm";
 import { getTranslations } from "next-intl/server";
@@ -20,7 +21,7 @@ export default async function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
           <div className="md:hidden flex items-center mb-8 text-purple-700">
-            <i className="fas fa-graduation-cap mr-2 text-2xl"></i>
+            <Logo className="w-10 h-10 mr-2" />
             <span className="text-2xl font-bold">Languruu</span>
           </div>
 

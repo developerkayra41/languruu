@@ -87,7 +87,7 @@ export default function NotificationBell({ initialUnread }: { initialUnread: num
       <button
         onClick={toggle}
         aria-label={t("title")}
-        className="relative flex items-center justify-center w-9 h-9 rounded-full bg-white bg-opacity-20 hover:bg-opacity-30 transition cursor-pointer"
+        className="relative flex items-center justify-center w-9 h-9 rounded-full ruu-toolbar-button transition cursor-pointer"
       >
         <i className="fas fa-bell text-base"></i>
         {unread > 0 && (
