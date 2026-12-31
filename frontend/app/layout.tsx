@@ -18,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#9333ea",
+  themeColor: "#5523bd",
 };
 
 export async function generateMetadata(): Promise<Metadata> {

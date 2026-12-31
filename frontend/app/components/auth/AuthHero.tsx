@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/app/components/ui/Logo";
 import { useEffect, useState } from "react";
 
 const PAIRS = [
@@ -33,7 +34,7 @@ export default function AuthHero({ headline, subtext }: AuthHeroProps) {
   const current = PAIRS[index];
 
   return (
-    <div className="relative hidden md:flex flex-col justify-between w-1/2 min-h-screen p-12 overflow-hidden bg-gradient-to-br from-purple-700 via-purple-600 to-blue-500">
+    <div className="relative hidden md:flex flex-col justify-between w-1/2 min-h-screen p-12 overflow-hidden ruu-hero">
       {}
       <div
         className="absolute inset-0 opacity-10"
@@ -44,7 +45,7 @@ export default function AuthHero({ headline, subtext }: AuthHeroProps) {
       />
 
       <div className="relative z-10 flex items-center text-white">
-        <i className="fas fa-graduation-cap mr-2 text-2xl"></i>
+        <Logo className="w-10 h-10 mr-2" />
         <span className="text-2xl font-bold">Languruu</span>
       </div>
 

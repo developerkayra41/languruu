@@ -41,7 +41,7 @@ export default function StudyClient({ group }: StudyClientProps) {
   return (
     <Reveal>
       <div
-        className="relative flex flex-col items-center justify-center min-h-[400px] bg-white rounded-lg shadow-lg p-6 sm:p-8"
+        className={`ruu-study relative flex flex-col items-center justify-center min-h-[400px] rounded-3xl border p-4 sm:p-7 ${activeMode.id === "flashcard" ? "ruu-deck" : ""}`}
         onClick={(e) => {
           const el = e.target as HTMLElement;
           if (el.closest("input, button, a, textarea, [role=button]")) return;
@@ -66,7 +66,7 @@ export default function StudyClient({ group }: StudyClientProps) {
           onChange={changeMode}
         />
 
-        <ActiveComponent key={activeMode.id} group={group} />
+        <ActiveComponent key={group.id + activeMode.id} group={group} />
       </div>
     </Reveal>
   );

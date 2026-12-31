@@ -58,7 +58,7 @@ export default function LandingClient({
             href={home}
             className="flex items-center gap-2 text-purple-600 font-bold text-lg sm:text-xl shrink-0"
           >
-            <Logo className="w-6 h-6 sm:w-7 sm:h-7" /> Languruu
+            <Logo className="w-9 h-9 sm:w-10 sm:h-10" /> Languruu
           </Link>
           <nav className="flex items-center gap-1 sm:gap-3 shrink-0">
             <Link
@@ -178,7 +178,7 @@ export default function LandingClient({
         <footer className="border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
             <div className="flex items-center gap-2 text-purple-600 font-semibold">
-              <Logo className="w-5 h-5" /> Languruu
+              <Logo className="w-8 h-8" /> Languruu
             </div>
             <nav className="flex items-center gap-5">
               <Link href="/privacy" className="hover:text-gray-800">{t("footerPrivacy")}</Link>

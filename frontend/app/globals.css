@@ -36,81 +36,95 @@
 .legal a { color: #6c4dff; text-decoration: underline; }
 .legal .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; color: #6c4dff; }
 
-/* ============================================================
-   DARK MODE — broad-stroke retrofit
-   <html class="dark"> olunca sabit açık renkleri karartır.
-   .dark .bg-white (0,2,0) > .bg-white (0,1,0) olduğu için Tailwind
-   utility'lerini specificity ile ezer; tek tek dark: eklemeye gerek yok.
-   Aksan renkleri (mor/mavi gradyan, rozetler) bilerek dokunulmadı.
-   ============================================================ */
-.dark body {
-  background-color: #0f172a;
-  color: #e2e8f0;
+:root {
+  --canvas: #e2d5ff;
+  --panel: #efe7ff;
+  --inset: #e5d8ff;
+  --hover: #dbcbff;
+  --line: #cdb9f6;
+  --ink: #271447;
+  --muted: #584574;
+  --accent: #5921bc;
+  --track: #ddd1fa;
+  --lime: #cefa49;
+  --veil: #ffffff15;
+  --base: #5523bd;
+  --glow: #8645e7;
+  --pattern: url(/ruu-pattern.svg), radial-gradient(ellipse at 75% 10%, var(--glow), transparent 62%);
 }
-
-/* Yüzeyler */
-.dark .bg-white { background-color: #1e293b; }
-.dark .bg-gray-50 { background-color: #0f172a; }
-.dark .bg-gray-100 { background-color: #334155; }
-.dark .bg-gray-200 { background-color: #475569; }
-.dark .bg-purple-50 { background-color: #2e2a4a; }
-.dark .bg-purple-100 { background-color: #3b3467; }
-.dark .text-purple-600,
-.dark .text-purple-700 { color: #c4b5fd; }
-.dark .border-purple-100 { border-color: #4c4380; }
-.dark .border-purple-200 { border-color: #5b4fa0; }
-
-/* Metin */
-.dark .text-black { color: #ffffff; }
-.dark .text-gray-900,
-.dark .text-gray-800 { color: #f1f5f9; }
-.dark .text-gray-700 { color: #e2e8f0; }
-.dark .text-gray-600 { color: #cbd5e1; }
-.dark .text-gray-500 { color: #94a3b8; }
-.dark .text-gray-400 { color: #94a3b8; }
-.dark .text-gray-300 { color: #64748b; }
-
-/* Kenarlıklar */
-.dark .border-gray-100,
-.dark .border-gray-200 { border-color: #334155; }
-.dark .border-gray-300 { border-color: #475569; }
-.dark .divide-gray-50 > :not([hidden]) ~ :not([hidden]),
-.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
-
-/* Hover yüzeyleri */
-.dark .hover\:bg-gray-50:hover { background-color: #1e293b; }
-.dark .hover\:bg-gray-100:hover { background-color: #334155; }
-.dark .hover\:bg-gray-200:hover { background-color: #475569; }
-
-/* Hover'da metni koyulastiran siniflar karanlik modda okunmaz hale geliyordu
-   (ornek: modallardaki Iptal butonu). Temel .dark .text-gray-* esleme ile ayni. */
-.dark .hover\:text-gray-900:hover,
-.dark .hover\:text-gray-800:hover { color: #f1f5f9; }
-.dark .hover\:text-gray-700:hover { color: #e2e8f0; }
-.dark .hover\:text-gray-600:hover { color: #cbd5e1; }
-
-/* Form elemanları (radio/checkbox hariç) */
-.dark input:not([type="radio"]):not([type="checkbox"]),
-.dark textarea,
-.dark select {
-  background-color: #0f172a;
-  color: #e2e8f0;
-  border-color: #475569;
+html.dark {
+  color-scheme: dark;
+  --canvas: #150d2d;
+  --panel: #291b49;
+  --inset: #21143b;
+  --hover: #423063;
+  --line: #503775;
+  --ink: #f2ebff;
+  --muted: #c9b9e6;
+  --accent: #d0baff;
+  --track: #4c3975;
+  --veil: #16093866;
+  --base: #180c3c;
+  --glow: #4d239c;
 }
-.dark input::placeholder,
-.dark textarea::placeholder { color: #64748b; }
-
-/* Legal sayfaları */
-.dark .legal { color: #cbd5e1; }
-.dark .legal h1 { color: #f1f5f9; }
-.dark .legal h2 { color: #e2e8f0; }
-
-/* Sonner (toast) koyu tema */
-.dark [data-sonner-toast] {
-  background: #1e293b;
-  border-color: #334155;
-  color: #e2e8f0;
+body { background: var(--canvas); color: var(--ink); }
+.bg-white, .bg-white\/95, [data-sonner-toast] { background-color: var(--panel); }
+.bg-gray-50, .bg-gray-50\/60, .bg-purple-50 { background-color: var(--inset); }
+.bg-gray-100, .bg-purple-100 { background-color: var(--hover); }
+.bg-gray-200 { background-color: var(--line); }
+.min-h-screen:is(.bg-white,.bg-gray-50) {
+  background-color: var(--canvas);
+  background-image: url(/ruu-pattern.svg);
 }
+.ruu-shell, .ruu-hero {
+  color: var(--ink);
+  background: var(--pattern), var(--base);
+  --heading: #fcf8ff;
+  --caption: #ede3ff;
+}
+:is(.bg-white,.bg-white\/95,.bg-gray-50,.bg-gray-100,.bg-purple-50,.bg-purple-100,.ruu-study,[role=dialog]) {
+  --heading: var(--ink);
+  --caption: var(--muted);
+}
+.text-gray-900, .text-gray-800, .text-gray-700, .legal h1, .legal h2,
+.hover\:text-gray-900:hover, .hover\:text-gray-800:hover, .hover\:text-gray-700:hover {
+  color: var(--heading, var(--ink));
+}
+.text-gray-600, .text-gray-500, .text-gray-400, .legal, .legal .updated,
+.hover\:text-gray-600:hover { color: var(--caption, var(--muted)); }
+.text-purple-600, .text-purple-700, .legal a, .legal .back { color: var(--accent); }
+.dark .text-black { color: var(--ink); }
+.dark .text-gray-300 { color: var(--muted); }
+.border-gray-100, .border-gray-200, .border-gray-300, .border-purple-100,
+.border-purple-200, .divide-gray-50 > :not([hidden]) ~ :not([hidden]),
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--line); }
+.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover, .hover\:bg-gray-200:hover {
+  background-color: var(--hover);
+}
+:is(input:not([type=radio],[type=checkbox],[type=range],[type=file]),textarea,select):not(.bg-transparent) {
+  background-color: var(--inset);
+  color: var(--ink);
+  border-color: var(--line);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+.from-purple-600.to-blue-500, .from-purple-700.to-blue-500 {
+  --tw-gradient-from: #6020bb var(--tw-gradient-from-position);
+  --tw-gradient-to: #7733d4 var(--tw-gradient-to-position);
+}
+.ruu-admin :is(div,button).bg-white.rounded-xl {
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px #1c06381a;
+}
+.ruu-admin button.bg-white[aria-pressed=true] {
+  box-shadow: 0 0 0 3px #d5ff6570;
+  background: var(--lime);
+  --heading: #2d1253;
+  --caption: #403058;
+}
+.ruu-admin tbody tr:hover { background: var(--hover); }
+.dark .ruu-admin .bg-green-50 { background: #16463f; color: #88efc4; }
+.dark .ruu-admin .bg-red-50 { background: #51213f; color: #ffb1ca; }
+.dark .ruu-admin .bg-blue-50 { background: #343165; color: #c4c8ff; }
 
 /* Languruu scrollbar — mesaj yazışması gibi iç kaydırma alanları için */
 .pretty-scroll {
@@ -138,4 +152,72 @@
 }
 .dark .pretty-scroll::-webkit-scrollbar-thumb {
   background-image: linear-gradient(to bottom, #7c3aed, #2563eb);
+}
+
+/* Dashboard and study palette */
+.ruu-header, .ruu-rail, .ruu-mobile {
+  background: #29105edb;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff26;
+  box-shadow: 0 12px 34px #1d064225;
+}
+.ruu-shell .ruu-rail a, .ruu-shell .ruu-mobile a { color: #ebe1ff; background: transparent; }
+.ruu-rail a:hover { background: #ffffff17; }
+.ruu-rail a[aria-current] { background: var(--lime); color: #29104c; }
+.ruu-shell .ruu-mobile .text-purple-600 { color: var(--lime); }
+.ruu-study {
+  background: var(--panel);
+  border-color: #cbb1ff45;
+  box-shadow: 0 20px 55px #19053742;
+  container-type: inline-size;
+}
+.ruu-deck {
+  background: linear-gradient(125deg, var(--veil), transparent), #391186db;
+  color: #fff;
+}
+.dark .ruu-deck { background-color: #211044ed; }
+.ruu-deck h2, .ruu-deck h2 + p, .ruu-deck .text-slate-600,
+.ruu-deck .text-violet-700, .ruu-deck button[aria-pressed] { color: #ede6ff; }
+.ruu-deck button[aria-pressed]:not([aria-label]) { border-color: #ffffff40; background: #ffffff0c; }
+.ruu-deck button[aria-pressed="true"]:not([aria-label]) { background: var(--lime); color: #2a1055; }
+.ruu-cards { position: relative; }
+.ruu-cards .bg-violet-100 { background: #ffffff30; }
+.ruu-cards .bg-violet-500 { background: var(--lime); }
+.ruu-stack { box-shadow: 0 6px #ad8bfa, 0 12px #7949c9, 0 21px 30px #15063847; }
+.dark .ruu-stack { box-shadow: 0 6px #7451bc, 0 12px #4d3087, 0 21px 30px #0c052947; }
+.ruu-front, .ruu-back {
+  background: radial-gradient(circle at 100% 0, #ac85ff47, transparent 52%), var(--panel);
+  color: var(--ink);
+  border: 1px solid #ceb6ff55;
+}
+.dark .ruu-front { background-color: #372264; }
+.ruu-back { background-color: #6626d6; color: white; }
+.ruu-speaker { color: var(--accent); background: var(--track); }
+.ruu-review { color: white; background: #ffffff16; border: 1px solid #ffffff59; box-shadow: 0 4px #230c57; }
+.ruu-known { background: var(--lime); color: #28104f; box-shadow: 0 4px #87ad20; }
+.ruu-cards button:not(.ruu-stack button):hover { filter: brightness(1.09); }
+.ruu-guide { display:flex; align-items:center; justify-content:center; gap:10px; }
+.ruu-guide img { width: 60px; filter: drop-shadow(0 6px 9px #1e054544); }
+.ruu-guide p { max-width:220px; padding:9px 14px; border-radius:18px 18px 18px 4px; font-size:14px; font-weight:600; background:#20104199; color:#f5edff; }
+@container (min-width: 850px) {
+  .ruu-guide { position:absolute; right:calc(100% + 18px); top:10%; width:175px; flex-direction:column-reverse; }
+  .ruu-guide img { width:100%; }
+}
+@media (max-width: 420px) {
+  .ruu-review, .ruu-known { font-size: 14px; }
+}
+
+.ruu-header .ruu-toolbar-button,
+.ruu-header .ruu-profile-button {
+  background-color: #6534bf;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #ba96ff80;
+}
+.ruu-header .ruu-toolbar-button { min-height: 2.25rem; }
+.ruu-header .ruu-profile-button { border-color: var(--lime); }
+.ruu-header .ruu-toolbar-button:hover,
+.ruu-header .ruu-profile-button:hover { background-color: #7942d6; }
+.ruu-header .ruu-toolbar-button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
 }

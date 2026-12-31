@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -11,9 +12,7 @@ export default async function EmptyWordsState({
   const t = await getTranslations("emptyStates");
   return (
     <div className="flex flex-col items-center justify-center min-h-[400px] bg-white rounded-lg shadow-lg p-8 text-center">
-      <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 mb-4">
-        <i className="fas fa-plus text-2xl"></i>
-      </div>
+      <Image src="/ruu.png" alt="Ruu" width={152} height={152} className="mb-4" />
       <h2 className="text-xl font-semibold text-gray-800 mb-2">
         {t("noWordsTitle", { name: groupName })}
       </h2>

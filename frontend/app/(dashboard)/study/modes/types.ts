@@ -1,7 +1,7 @@
 import { ComponentType } from "react";
 import { WordColumn } from "@/app/types/word";
 
-export type StudyModeId = "classic" | "sentence";
+export type StudyModeId = "classic" | "sentence" | "flashcard";
 
 export interface StudyModeProps {
   group: WordColumn;
