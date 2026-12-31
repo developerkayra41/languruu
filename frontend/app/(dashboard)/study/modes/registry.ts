@@ -1,8 +1,16 @@
+import FlashcardMode from "./flashcard/FlashcardMode";
 import ClassicMode from "./classic/ClassicMode";
 import SentenceMode, { buildSentenceItems } from "./sentence/SentenceMode";
 import { StudyModeDef, StudyModeId } from "./types";
 
 export const STUDY_MODES: StudyModeDef[] = [
+  {
+    id: "flashcard",
+    labelKey: "modeCards",
+    icon: "fa-clone",
+    isAvailable: () => ({ ok: true }),
+    Component: FlashcardMode,
+  },
   {
     id: "classic",
     labelKey: "modeClassic",

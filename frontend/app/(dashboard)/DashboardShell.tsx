@@ -98,15 +98,15 @@ export default function DashboardShell({
     SUPPORTED_LOCALES.findIndex((l) => l === locale),
   );
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="sticky top-0 z-30 bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-md">
+    <div className="ruu-shell min-h-screen">
+      <nav className="sticky top-0 z-30 ruu-header text-white">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between max-w-6xl">
           <h1 className="text-xl sm:text-2xl font-bold flex items-center">
             <Link
               href="/study"
               className="flex items-center hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <Logo className="w-7 h-7 mr-2" />
+              <Logo className="w-10 h-10 mr-2" />
               Languruu
             </Link>
           </h1>
@@ -123,7 +123,7 @@ export default function DashboardShell({
               className="relative hidden sm:block"
               onClick={() => setIsLanguageMenuOpen(!isLanguageMenuOpen)}
             >
-              <button className="flex items-center bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full px-3 sm:px-4 py-1 text-sm font-medium transition cursor-pointer whitespace-nowrap">
+              <button className="flex items-center ruu-toolbar-button rounded-full px-3 sm:px-4 py-1 text-sm font-medium transition cursor-pointer whitespace-nowrap">
                 <i className="fas fa-globe sm:mr-2"></i>
                 <span className="hidden sm:inline">{locale.toUpperCase()}</span>
                 <i className="fas fa-chevron-down ml-1 sm:ml-2 text-xs"></i>
@@ -154,7 +154,7 @@ export default function DashboardShell({
                 src={profile?.avatar_url}
                 name={profile?.user_name ?? "?"}
                 size={40}
-                className="border-2 border-white cursor-pointer"
+                className="ruu-profile-button border-2 cursor-pointer"
               />
 
               <div
@@ -263,34 +263,36 @@ export default function DashboardShell({
           </div>
         </div>
       )}
-      <div className="container mx-auto px-4 pt-6 pb-28 md:py-8 max-w-6xl">
+      <div className={`mx-auto px-3 sm:px-6 pt-4 pb-28 md:py-8 ${showTabBar ? "max-w-[1380px] md:grid md:grid-cols-[190px_minmax(0,1fr)] md:gap-6" : "max-w-6xl"}`}>
         {showTabBar && (
-          <div className="hidden md:flex border-b mb-6 overflow-x-auto">
+          <nav className="ruu-rail hidden md:flex flex-col gap-2 self-start sticky top-24 rounded-3xl p-2 shadow-sm">
             {TABS.map((tab) => {
               const isActive = pathname === tab.href;
               return (
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className={`px-4 py-2 font-medium whitespace-nowrap transition-all duration-300 hover:text-purple-500 ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center gap-2 px-3 py-3 rounded-2xl text-sm font-semibold transition-colors hover:bg-violet-50 ${
                     isActive
-                      ? "text-purple-600 border-b-2 border-purple-600"
-                      : "text-gray-500"
+                      ? "text-violet-700 bg-violet-100"
+                      : "text-slate-600"
                   }`}
                 >
+                  <i aria-hidden className={`fas fa-fw ${MOBILE_NAV.find(item => item.href === tab.href)?.icon ?? "fa-trophy"}`} />
                   {t(tab.key)}
                 </Link>
               );
             })}
-          </div>
+          </nav>
         )}
 
-        {children}
+        <div className="min-w-0">{children}</div>
       </div>
 
       {/* Mobil alt navigasyon çubuğu — native uygulama hissi */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 shadow-[0_-1px_10px_rgba(0,0,0,0.06)]"
+        className="ruu-mobile md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 shadow-[0_-1px_10px_rgba(0,0,0,0.06)]"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="flex items-stretch">
